@@ -17,3 +17,40 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  jwt:
+    secret: ${JWT_SECRET}
+    access-ttl: 30m
+    refresh-ttl: 14d
+    state-ttl: 10m
+  http:
+    connect-timeout: 5s
+    read-timeout: 10s
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:${app.frontend-url}/oauth/google/callback}
+    authorize-url: https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=${app.google.client-id}&scope=openid%20email%20profile&redirect_uri={redirect_uri}&state={state}
+    token-url: https://oauth2.googleapis.com/token
+    user-info-url: https://openidconnect.googleapis.com/v1/userinfo
+  kakao:
+    client-id: ${KAKAO_CLIENT_ID:}
+    client-secret: ${KAKAO_CLIENT_SECRET:}
+    redirect-uri: ${KAKAO_REDIRECT_URI:${app.frontend-url}/oauth/kakao/callback}
+    authorize-url: https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${app.kakao.client-id}&redirect_uri={redirect_uri}&state={state}
+    token-url: https://kauth.kakao.com/oauth/token
+    user-info-url: https://kapi.kakao.com/v2/user/me
+  apple:
+    client-id: ${APPLE_CLIENT_ID:}
+    team-id: ${APPLE_TEAM_ID:}
+    key-id: ${APPLE_KEY_ID:}
+    private-key: ${APPLE_PRIVATE_KEY:}
+    # Apple은 HTTPS 도메인만 등록할 수 있다 (localhost 불가)
+    redirect-uri: ${APPLE_REDIRECT_URI:${app.frontend-url}/oauth/apple/callback}
+    issuer: https://appleid.apple.com
+    # name, email을 요청하려면 response_mode=form_post여야 한다.
+    authorize-url: https://appleid.apple.com/auth/authorize?response_type=code&response_mode=form_post&client_id=${app.apple.client-id}&scope=name%20email&redirect_uri={redirect_uri}&state={state}
+    token-url: https://appleid.apple.com/auth/token
+    client-secret-ttl: 5m
